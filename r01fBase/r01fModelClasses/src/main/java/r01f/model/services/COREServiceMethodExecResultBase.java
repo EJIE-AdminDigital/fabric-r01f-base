@@ -18,6 +18,11 @@ public abstract class COREServiceMethodExecResultBase<T>
 	@MarshallField(as="calledMethod",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter protected COREServiceMethod _calledMethod;
+	/**
+	 * This field can contain any context information about the execution of the service method (ie: trace info, execution time, etc)
+	 */
+	@MarshallField(as="execContext")
+	@Getter @Setter protected IsCOREServiceMethodExecContext _execContext;
 /////////////////////////////////////////////////////////////////////////////////////////
 //  CONSTRUCTOR & BUILDER
 /////////////////////////////////////////////////////////////////////////////////////////

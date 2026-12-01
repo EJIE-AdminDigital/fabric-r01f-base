@@ -2,20 +2,16 @@
 name: r01-architecture
 description: >-
   Generates and changes code following the FABRIC (r01f) layered architecture
-  of the OGOV projects (modules, packages, naming). Use it to: (1) scaffold the -api / -core projects of a component ("crea toda
-  la estructura de proyectos para el API / CORE siendo {domain id}=...");
-  (2) create the service interfaces, OIDs/IDs/Refs and Client API of a
-  hand-written persistable object ("crea los service interfaces y API para el
-  persistable object OG10MediaGroup"); (3) create its CORE layers ("crea las
-  layers del CORE del persistable object X"); (4) create its Guice/Spring
-  tests ("crea los tests del persistable object X"); (5) add or remove a
-  custom finder in every layer ("crea un finder findByMediaGroup en
-  OG10Media", "añade un findByName"); (6) add, remove or rename a field of an
-  object across layers ("añade el campo _email a OG10MediaGroup", "elimina el
-  campo _webSite en todas las capas"). Also for where a FABRIC class goes or
-  how it is named. Not for renaming a whole object
-  (r01-rename-persistable-object) nor for a system's security component
-  (r01-architecture-security).
+  (modules, packages, naming).
+  Use it to: 
+  (1) scaffold the -api / -core projects of a component ("crate the projects structure for the API / CORE being {domain id}=...");
+  (2) create the service interfaces, OIDs/IDs/Refs and Client API of a hand-written persistable object ("create the service interfaces and API for the persistable object X"); 
+  (3) create its CORE layers ("create the CORE layers for the persistable object X"); 
+  (4) create its Guice/Spring tests ("create tesst for the persistable object X"); 
+  (5) add or remove a custom finder in every layer ("crate a finder findByXXX for the persistable object X"); 
+  (6) add, remove or rename a field of an object across layers ("add the field X to the persistable object", "remove the field X of the persistable object X in all the layers").
+  Also for where a FABRIC class goes or how it is named. 
+  Not for renaming a whole object (r01-rename-persistable-object) nor for a system's security component (r01-architecture-security).
 ---
 # FABRIC (r01f) Java API / CORE Layered Architecture
 
@@ -62,7 +58,7 @@ python scripts/add_persistable_object.py --system communic --component media-reg
 - **Prerequisite:** the component must already be scaffolded (request type 1). If its base classes (`{apiAppCode}{ComponentId}BaseOIDs`, `{apiAppCode}ClientAPIFor{ComponentId}`, …) are missing, stop and tell the user rather than improvising them.
 
 **3. Create the CORE of a persistable object from its API** → [`references/task3-core-layer.md`](references/task3-core-layer.md)
-> *"Crea las layers del CORE correspondiente al persistable object OG10MediaGroup y los service interfaces definidos en el API"*
+> *"Create the CORE layers of the persistable object X using the service interfaces defined at the API"*
 
 - **Given:** only the model class name.
 - **Derive from the API, which is the contract:** read the service interfaces in `.api.interfaces.{persistableobj_lower}`. Create CORE classes only for the operations that have an interface. Implement every custom method declared there (e.g. `findByXxx`) through all three tiers: Tier 1 delegates, Tier 2 validates and calls Tier 3, and Tier 3 runs a `@NamedQuery`. Give the DB entity an indexed `@Column` for each field those queries filter on.
@@ -70,7 +66,7 @@ python scripts/add_persistable_object.py --system communic --component media-reg
 - **Prerequisites:** the API layer (request type 2) and the component's `-core` scaffold (request type 1) must exist. If either is missing, stop and say which.
 
 **4. Create the tests of a persistable object** → [`references/task4-tests.md`](references/task4-tests.md)
-> *"Crea los tests del persistable object OG10MediaGroup"*
+> *"Create the tests of the persistable object X"*
 
 - **Given:** only the model class name.
 - **Derive:** the component and app codes as in request types 2–3, and what to test from its CRUD and Find service interfaces (CRUD life cycle plus every custom finder).
@@ -79,7 +75,7 @@ python scripts/add_persistable_object.py --system communic --component media-reg
 - **Don't run the tests** unless asked. They need the database and the AspectJ agent.
 
 **5. Add or remove a custom finder of an existing object** → [`references/task5-custom-finder.md`](references/task5-custom-finder.md)
-> *"Crea un finder findByMediaGroup en OG10Media para obtener todos los medios de un grupo"*
+> *"Create a finder findByXXX for the persistable object X"*
 
 - **Given:** the model class and what to filter on. The finder name and matching rule may be implicit; default to `findBy{Field}` with exact equality and say so.
 - **Derive:** the component and app codes as in request types 2–3; the parameter types from the model's fields (a reference to another object is filtered by its OID).
@@ -87,7 +83,7 @@ python scripts/add_persistable_object.py --system communic --component media-reg
 - **Prerequisites:** the object's API, CORE and tests (request types 2–4). Don't add a finder that already exists in the base interfaces (`findAll`, `findByCreateDate`…, or CRUD's `load` by OID).
 
 **6. Add, remove or rename a field of an existing object** → [`references/task6-model-field.md`](references/task6-model-field.md)
-> *"Añade un campo _email (String) a OG10MediaGroup"*, *"Elimina el campo _webSite de OG10Media en todas las capas"*
+> *"Add a field F (String) to persistable object X"*, *"remove the field F from the persistable object X; remove it from all the layers"*
 
 - **Given:** the model class and the field (and its type when adding).
 - **Key point:** the whole model is stored as XML in the entity's `DESCRIPTOR` column, so most fields need no CORE change. A DB `@Column` (and its copy in the transfer delegate) exists only for fields a custom finder filters on. Find out which layers the field really reaches before editing.

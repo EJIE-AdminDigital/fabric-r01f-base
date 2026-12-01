@@ -6,12 +6,14 @@ import java.util.function.Consumer;
 import com.google.common.reflect.TypeToken;
 
 import r01f.debug.Debuggable;
+import r01f.model.services.IsCOREServiceMethodExecContext.HasCOREServiceMethodExecContext;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo;
 import r01f.patterns.Subscriber;
 
 @MarshallPolymorphicTypeInfo
 public interface COREServiceMethodExecResult<T>
-		 extends Debuggable {
+		 extends HasCOREServiceMethodExecContext,
+		 		 Debuggable {
 /////////////////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////////////////
